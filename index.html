@@ -687,87 +687,171 @@
         </div>
     </section>
 
-    <!-- ✦ Radar Beacons & Active Hubs (Blinking Dots Only - NO MAP SHAPE) ✦ -->
+    <!-- ✦ Pan-India Project Execution Footprint (Interactive SVG Map Command Center) ✦ -->
     <section class="india-map-section-v3" aria-labelledby="map-heading">
         <div class="container">
-            <div class="text-center reveal" style="max-width: 680px; margin: 0 auto var(--s-md);">
-                <div class="section-label section-label--light">Pan-India Site Beacons</div>
-                <h2 class="heading-lg text-light" id="map-heading">Our Nationwide Project Execution Footprint</h2>
-                <p class="body-lg text-light" style="opacity: 0.8; margin-top: var(--s-xs);">
-                    Select an operational hub below or click on the radar beacons to inspect real-time deployment metrics, machinery, and ongoing contracts.
+            <div class="editorial-split-header reveal" style="border-bottom-color: rgba(255,255,255,0.1);">
+                <div>
+                    <div class="section-label section-label--light">Pan-India Execution Footprint</div>
+                    <h2 class="heading-lg text-light" id="map-heading">Our Nationwide Project Execution Footprint</h2>
+                </div>
+                <p class="body-lg text-light" style="opacity: 0.8; margin: 0; max-width: 480px;">
+                    Hover or tap any pulsing site pin on the India map to inspect active mobilizations, HQ transit corridors, and deployed engineering capabilities.
                 </p>
             </div>
 
-            <!-- Interactive State Selector Pills -->
-            <div class="state-pill-selector reveal">
-                <button type="button" class="state-pill active" data-state-id="gujarat">Gujarat (Mundra Mega Hub)</button>
-                <button type="button" class="state-pill" data-state-id="odisha">Odisha (Angul &amp; Paradip)</button>
-                <button type="button" class="state-pill" data-state-id="maharashtra">Maharashtra (Nagpur)</button>
-                <button type="button" class="state-pill" data-state-id="telangana">Telangana (Cement &amp; Power)</button>
-                <button type="button" class="state-pill" data-state-id="jharkhand">Jharkhand (Tata Network)</button>
-                <button type="button" class="state-pill" data-state-id="chhattisgarh">Chhattisgarh (AM/NS &amp; Bhilai)</button>
+            <!-- Status Filter & State Quick-Select Bar -->
+            <div class="map-controls-bar reveal">
+                <div class="map-filter-group" role="group" aria-label="Filter map hubs by status">
+                    <button type="button" class="map-filter-btn active" data-map-filter="all">All Hubs (6)</button>
+                    <button type="button" class="map-filter-btn" data-map-filter="wip"><span class="legend-dot wip"></span> Active WIP (2)</button>
+                    <button type="button" class="map-filter-btn" data-map-filter="completed"><span class="legend-dot completed"></span> Completed (4)</button>
+                </div>
+                <div class="state-pill-selector" style="margin: 0;">
+                    <button type="button" class="state-pill active" data-state-id="gujarat">GJ &bull; Mundra</button>
+                    <button type="button" class="state-pill" data-state-id="odisha">OD &bull; Angul / Paradip</button>
+                    <button type="button" class="state-pill" data-state-id="maharashtra">MH &bull; Nagpur</button>
+                    <button type="button" class="state-pill" data-state-id="telangana">TS &bull; Suryapet</button>
+                    <button type="button" class="state-pill" data-state-id="jharkhand">JH &bull; Jamshedpur</button>
+                    <button type="button" class="state-pill" data-state-id="chhattisgarh">CG &bull; Bhilai / Durg</button>
+                </div>
             </div>
 
             <div class="india-map-grid-v3 reveal">
-                <!-- Left: Sleek Abstract Radar Grid with Blinking Beacons -->
-                <div class="radar-beacon-card-v3">
-                    <div class="radar-grid-bg"></div>
+                <!-- Left: Real SVG India Map with Pulsing Site Beacons & HQ Corridors -->
+                <div class="radar-beacon-card-v3 india-map-card">
+                    <div class="india-map-stage" id="india-map-stage">
+                        <!-- Accurate Dark-Navy India Outline SVG -->
+                        <img src="assets/images/india_map_dark.svg" alt="Map of India showing Navtara project locations" class="india-map-svg-bg" loading="lazy">
 
-                    <!-- Beacon 1: Gujarat (Mundra) -->
-                    <div class="beacon-node beacon-left active-node" style="top: 30%; left: 6%;" data-state-id="gujarat" data-state-name="Gujarat (Mundra)" data-site-client="Adani Petrochemical / Ardee" data-site-scope="₹13.0 Cr Structural Fabrication &amp; Erection Package">
-                        <div class="beacon-dot">
-                            <div class="beacon-ring"></div>
+                        <!-- HQ-to-Site Animated Corridor Arcs Layer -->
+                        <svg class="india-corridors-svg" viewBox="0 0 1519 1773" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                            <path id="arc-gujarat" class="corridor-arc active-arc" d="M 686 606 Q 420 560 161 828" />
+                            <path id="arc-jharkhand" class="corridor-arc" d="M 686 606 Q 820 640 931 830" />
+                            <path id="arc-chhattisgarh" class="corridor-arc" d="M 686 606 Q 730 760 701 919" />
+                            <path id="arc-odisha" class="corridor-arc" d="M 686 606 Q 840 720 880 938" />
+                            <path id="arc-maharashtra" class="corridor-arc" d="M 686 606 Q 590 740 598 922" />
+                            <path id="arc-telangana" class="corridor-arc" d="M 686 606 Q 570 870 624 1143" />
+                        </svg>
+
+                        <!-- Corporate HQ Origin Pin: Lucknow, UP -->
+                        <div class="map-hq-pin" style="top: 34.2%; left: 45.1%;" title="Navtara Projects HQ — Lucknow, UP">
+                            <span class="hq-star">★</span>
+                            <span class="hq-tag">HQ &bull; LUCKNOW</span>
                         </div>
-                        <span class="beacon-label">GUJARAT &bull; MUNDRA</span>
+
+                        <!-- Pin 1: Gujarat (Mundra) [WIP] -->
+                        <button type="button" class="map-pin-node status-wip active-node" style="top: 46.7%; left: 10.6%;" data-state-id="gujarat" data-status="wip" aria-label="Gujarat Mundra Hub">
+                            <span class="pin-pulse-ring"></span>
+                            <span class="pin-core"></span>
+                            <span class="pin-code-label">GJ</span>
+                            <div class="pin-tooltip-card tooltip-right">
+                                <div class="pin-tooltip-head">
+                                    <span class="client-inline-logo"><img src="assets/logos/adani.svg" alt="Adani"></span>
+                                    <span class="pin-status-tag wip">ACTIVE WIP</span>
+                                </div>
+                                <div class="pin-tooltip-title">Gujarat &bull; Mundra</div>
+                                <div class="pin-tooltip-meta">₹13.0 Cr &bull; 4,200 MT &bull; 1,380 km from HQ</div>
+                            </div>
+                        </button>
+
+                        <!-- Pin 2: Odisha (Angul & Paradip) [WIP] -->
+                        <button type="button" class="map-pin-node status-wip" style="top: 52.9%; left: 57.9%;" data-state-id="odisha" data-status="wip" aria-label="Odisha Angul and Paradip Hub">
+                            <span class="pin-pulse-ring"></span>
+                            <span class="pin-core"></span>
+                            <span class="pin-code-label">OD</span>
+                            <div class="pin-tooltip-card tooltip-left">
+                                <div class="pin-tooltip-head">
+                                    <span class="client-inline-logo"><img src="assets/logos/jspl.svg" alt="JSPL"></span>
+                                    <span class="pin-status-tag wip">40% WIP</span>
+                                </div>
+                                <div class="pin-tooltip-title">Odisha &bull; Angul &amp; Paradip</div>
+                                <div class="pin-tooltip-meta">₹4.2 Cr+ &bull; 15,000+ MT &bull; 840 km from HQ</div>
+                            </div>
+                        </button>
+
+                        <!-- Pin 3: Jharkhand (Jamshedpur) [Completed] -->
+                        <button type="button" class="map-pin-node status-completed" style="top: 46.8%; left: 61.3%;" data-state-id="jharkhand" data-status="completed" aria-label="Jharkhand Jamshedpur Hub">
+                            <span class="pin-pulse-ring"></span>
+                            <span class="pin-core"></span>
+                            <span class="pin-code-label">JH</span>
+                            <div class="pin-tooltip-card tooltip-left">
+                                <div class="pin-tooltip-head">
+                                    <span class="client-inline-logo"><img src="assets/logos/tata_projects.svg" alt="Tata Projects"></span>
+                                    <span class="pin-status-tag completed">COMPLETED</span>
+                                </div>
+                                <div class="pin-tooltip-title">Jharkhand &bull; Jamshedpur</div>
+                                <div class="pin-tooltip-meta">850 MT Crane Girders &bull; 710 km from HQ</div>
+                            </div>
+                        </button>
+
+                        <!-- Pin 4: Chhattisgarh (Bhilai / Durg) [Completed] -->
+                        <button type="button" class="map-pin-node status-completed" style="top: 51.8%; left: 46.1%;" data-state-id="chhattisgarh" data-status="completed" aria-label="Chhattisgarh Bhilai Hub">
+                            <span class="pin-pulse-ring"></span>
+                            <span class="pin-core"></span>
+                            <span class="pin-code-label">CG</span>
+                            <div class="pin-tooltip-card tooltip-top">
+                                <div class="pin-tooltip-head">
+                                    <span class="client-inline-logo"><img src="assets/logos/amns.svg" alt="AM/NS"></span>
+                                    <span class="pin-status-tag completed">COMPLETED</span>
+                                </div>
+                                <div class="pin-tooltip-title">Chhattisgarh &bull; Bhilai / Durg</div>
+                                <div class="pin-tooltip-meta">₹2.5 Cr Metalising &bull; 660 km from HQ</div>
+                            </div>
+                        </button>
+
+                        <!-- Pin 5: Maharashtra (Nagpur) [Completed] -->
+                        <button type="button" class="map-pin-node status-completed" style="top: 52.0%; left: 39.4%;" data-state-id="maharashtra" data-status="completed" aria-label="Maharashtra Nagpur Hub">
+                            <span class="pin-pulse-ring"></span>
+                            <span class="pin-core"></span>
+                            <span class="pin-code-label">MH</span>
+                            <div class="pin-tooltip-card tooltip-right">
+                                <div class="pin-tooltip-head">
+                                    <span class="client-inline-logo monogram">MG</span>
+                                    <span class="pin-status-tag completed">COMPLETED</span>
+                                </div>
+                                <div class="pin-tooltip-title">Maharashtra &bull; Nagpur</div>
+                                <div class="pin-tooltip-meta">₹2.9 Cr &bull; 8,500 RMT &bull; 760 km from HQ</div>
+                            </div>
+                        </button>
+
+                        <!-- Pin 6: Telangana (Suryapet) [Completed] -->
+                        <button type="button" class="map-pin-node status-completed" style="top: 64.5%; left: 41.1%;" data-state-id="telangana" data-status="completed" aria-label="Telangana Suryapet Hub">
+                            <span class="pin-pulse-ring"></span>
+                            <span class="pin-core"></span>
+                            <span class="pin-code-label">TS</span>
+                            <div class="pin-tooltip-card tooltip-top">
+                                <div class="pin-tooltip-head">
+                                    <span class="client-inline-logo"><img src="assets/logos/kec.png" alt="KEC"></span>
+                                    <span class="pin-status-tag completed">COMPLETED</span>
+                                </div>
+                                <div class="pin-tooltip-title">Telangana &bull; Suryapet</div>
+                                <div class="pin-tooltip-meta">1,200 MT Clinker Line &bull; 1,190 km from HQ</div>
+                            </div>
+                        </button>
                     </div>
 
-                    <!-- Beacon 2: Jharkhand (Jamshedpur) -->
-                    <div class="beacon-node beacon-right" style="top: 18%; right: 6%;" data-state-id="jharkhand" data-state-name="Jharkhand" data-site-client="Tata Projects Network" data-site-scope="Heavy Crane Girder Fabrication &amp; Plant Erection">
-                        <div class="beacon-dot">
-                            <div class="beacon-ring"></div>
+                    <!-- Map Legend & Live Telemetry Footer -->
+                    <div class="map-legend-footer">
+                        <div class="map-legend-items">
+                            <span><span class="legend-dot wip"></span> Active WIP</span>
+                            <span><span class="legend-dot completed"></span> Completed Hub</span>
+                            <span><span class="hq-star-mini">★</span> Lucknow HQ</span>
                         </div>
-                        <span class="beacon-label">JHARKHAND &bull; TATA</span>
+                        <div class="radar-telemetry" id="radar-telemetry-text" style="position: static; transform: none;">LOC: 22.84° N, 69.72° E | MUNDRA LOCK</div>
                     </div>
-
-                    <!-- Beacon 3: Chhattisgarh (Bhilai / Raipur / Durg) -->
-                    <div class="beacon-node beacon-left" style="top: 46%; left: 28%;" data-state-id="chhattisgarh" data-state-name="Chhattisgarh" data-site-client="AM/NS India &bull; Struc-Rite &bull; DCPL" data-site-scope="₹2.5 Cr Metalising, BEC Painting &amp; DCPL Cement Fabrication">
-                        <div class="beacon-dot">
-                            <div class="beacon-ring"></div>
-                        </div>
-                        <span class="beacon-label">CG &bull; BHILAI / DURG</span>
-                    </div>
-
-                    <!-- Beacon 4: Odisha (Angul / Paradip) -->
-                    <div class="beacon-node beacon-right" style="top: 60%; right: 6%;" data-state-id="odisha" data-state-name="Odisha" data-site-client="Jindal Steel &amp; ISGEC Heavy Eng" data-site-scope="15,000+ MT Blasting &amp; Coating + Paradip Port Marine Scaffolding">
-                        <div class="beacon-dot">
-                            <div class="beacon-ring"></div>
-                        </div>
-                        <span class="beacon-label">ODISHA &bull; ANGUL / PARADIP</span>
-                    </div>
-
-                    <!-- Beacon 5: Maharashtra (Nagpur) -->
-                    <div class="beacon-node beacon-left" style="top: 64%; left: 8%;" data-state-id="maharashtra" data-state-name="Maharashtra" data-site-client="Mahagenco Thermal" data-site-scope="₹2.9 Cr Thermal Power Fire Water Piping &amp; Erection (Nagpur)">
-                        <div class="beacon-dot">
-                            <div class="beacon-ring"></div>
-                        </div>
-                        <span class="beacon-label">MAHARASHTRA &bull; NAGPUR</span>
-                    </div>
-
-                    <!-- Beacon 6: Telangana (Suryapet & Ramagundam) -->
-                    <div class="beacon-node beacon-right" style="top: 78%; right: 10%;" data-state-id="telangana" data-state-name="Telangana" data-site-client="KEC Maha Cement &amp; BHEL" data-site-scope="1,200 MT Clinker Line Structural Fabrication &amp; BHEL Sheeting">
-                        <div class="beacon-dot">
-                            <div class="beacon-ring"></div>
-                        </div>
-                        <span class="beacon-label">TELANGANA &bull; KEC / BHEL</span>
-                    </div>
-
-                    <!-- Live Telemetry Display -->
-                    <div class="radar-telemetry" id="radar-telemetry-text">LOC: 22.84° N, 69.72° E | MUNDRA RADAR LOCK</div>
                 </div>
 
                 <!-- Right: Selected State Hub Details Panel -->
                 <div class="map-site-panel-v3">
-                    <span class="tag tag--accent" id="map-site-client" style="align-self: flex-start;">Adani Petrochemical / Ardee</span>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                            <span class="client-inline-logo" id="map-client-logo-wrap"><img src="assets/logos/adani.svg" alt="Adani Group" id="map-client-logo-img"></span>
+                            <span class="tag tag--accent" id="map-site-client">Adani Petrochemical / Ardee</span>
+                        </div>
+                        <span class="pin-status-tag wip" id="map-site-status">ACTIVE WIP</span>
+                    </div>
+
                     <h3 class="heading-lg text-light" id="map-site-title" style="margin: 0;">Gujarat (Mundra) Mega Hub</h3>
                     <p class="body-lg text-light" id="map-site-scope" style="opacity: 0.85; margin: 0;">
                         ₹13.0 Cr Structural Fabrication (₹8 Cr) &amp; Erection (₹5 Cr) Package for coal conveyor gantry and transfer towers.
@@ -789,17 +873,28 @@
                         </div>
                     </div>
 
-                    <div id="map-site-caps" style="padding: 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-md); border-left: 3px solid var(--c-accent); font-size: 0.875rem;">
+                    <!-- Logistics & HQ Transit Telemetry Strip -->
+                    <div class="hub-logistics-strip">
+                        <div><span>Transit from HQ:</span> <strong id="hub-dist">1,380 km</strong></div>
+                        <div><span>Crew Capacity:</span> <strong id="hub-crew">65+ Specialists</strong></div>
+                        <div><span>Mobilization:</span> <strong id="hub-sla">7–10 Days</strong></div>
+                    </div>
+
+                    <div id="map-site-caps" style="padding: 0.9rem 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-md); border-left: 3px solid var(--c-accent); font-size: 0.85rem;">
                         <strong>Site Capabilities:</strong> Heavy fabrication shop, ACE 15T mobile hydra cranes, Lincoln 500A inverter MIG welding, airless painting &amp; certified NDT inspection.
                     </div>
-                    <div style="font-size: 0.775rem; color: #38BDF8; font-weight: 700;">
-                        ⚡ Advance mobilization teams &amp; certified riggers deploy within 7–10 days post-LOI.
-                    </div>
-                    <div>
-                        <a href="projects.html" class="btn btn-primary" style="width: 100%;">Explore Full Projects Directory (35 Packages) →</a>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                        <a href="https://wa.me/919838889618?text=Hello%20Navtara%20Projects%2C%20we%20need%20mobilization%20and%20quotation%20for%20our%20site%20in%20Gujarat." id="btn-map-mobilize" target="_blank" rel="noopener" class="btn btn-primary" style="justify-content: center; font-size: 0.8rem;">Mobilize to Gujarat →</a>
+                        <a href="projects.html" class="btn btn-outline" style="justify-content: center; color: #FFFFFF; border-color: rgba(255,255,255,0.35); font-size: 0.8rem;">All 35 Packages →</a>
                     </div>
                 </div>
+            </div>
 
+            <!-- 15+ States Operational Belt Strip -->
+            <div class="states-belt-strip reveal">
+                <span class="states-belt-title">15+ STATES SERVED:</span>
+                <span>Uttar Pradesh (HQ)</span> &bull; <span>Gujarat</span> &bull; <span>Odisha</span> &bull; <span>Maharashtra</span> &bull; <span>Telangana</span> &bull; <span>Jharkhand</span> &bull; <span>Chhattisgarh</span> &bull; <span>Madhya Pradesh</span> &bull; <span>Rajasthan</span> &bull; <span>Karnataka</span> &bull; <span>Tamil Nadu</span> &bull; <span>West Bengal</span> &bull; <span>Andhra Pradesh</span> &bull; <span>Haryana</span> &bull; <span>Bihar</span>
             </div>
         </div>
     </section>

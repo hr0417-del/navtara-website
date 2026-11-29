@@ -186,133 +186,208 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ─── 8. Pan-India State-by-State Project Inspector ─── */
+  /* ─── 8. Pan-India Interactive SVG Map & Hub Inspector ─── */
   const stateHubs = {
     gujarat: {
       title: 'Gujarat (Mundra) Mega Hub',
-      client: 'Adani Petrochemical / Ardee Infrastructure',
+      shortName: 'Gujarat',
+      client: 'Adani Petrochemical / Ardee',
+      logo: 'assets/logos/adani.svg',
+      status: 'wip',
+      statusLabel: 'ACTIVE WIP',
       scope: '₹13.0 Cr Structural Fabrication (₹8 Cr) & Erection (₹5 Cr) Package for coal conveyor gantry and transfer towers.',
       m1: '₹13.0 Cr', l1: 'Contract Scale',
       m2: '4,200 MT', l2: 'Fabrication',
       m3: '100% NDT', l3: 'Weld Clearance',
+      dist: '1,380 km',
+      crew: '65+ Specialists',
+      sla: '7–10 Days',
       caps: 'Heavy fabrication shop, ACE 15T mobile hydra cranes, Lincoln 500A inverter MIG welding, airless painting & certified NDT inspection.',
-      telemetry: 'LOC: 22.84° N, 69.72° E | MUNDRA RADAR LOCK'
+      telemetry: 'LOC: 22.84° N, 69.72° E | MUNDRA LOCK'
     },
     odisha: {
       title: 'Odisha (Angul & Paradip Port) Hub',
-      client: 'Jindal Steel & Power Ltd. & ISGEC Heavy Eng',
+      shortName: 'Odisha',
+      client: 'Jindal Steel & ISGEC Heavy Eng',
+      logo: 'assets/logos/jspl.svg',
+      status: 'wip',
+      statusLabel: '40% WIP',
       scope: '15,000+ MT Sa 2.5 Grit Blasting & Polyurethane Coating + Paradip Marine Scaffolding & Mechanical Rigging.',
       m1: '₹4.2 Cr+', l1: 'Active Packages',
       m2: '15,000+ MT', l2: 'Blasting & Coating',
       m3: 'Sa 2.5', l3: '75 Micron Profile',
+      dist: '840 km',
+      crew: '55+ Blasters & Riggers',
+      sla: '7–10 Days',
       caps: 'Graco Xtreme 70:1 airless spray units, 750 CFM screw compressors, copper slag blast pots & NACE Level II inspection.',
       telemetry: 'LOC: 20.84° N, 85.10° E | ANGUL & PARADIP LOCK'
     },
     maharashtra: {
       title: 'Maharashtra (Nagpur) Power Utility Hub',
+      shortName: 'Maharashtra',
       client: 'Mahagenco Thermal Power Station',
+      monogram: 'MG',
+      status: 'completed',
+      statusLabel: 'COMPLETED',
       scope: '₹2.9 Cr High-Pressure Fire Fighting Water Piping, Pump House Erection & Thermal Line Fabrication (Nagpur).',
       m1: '₹2.9 Cr', l1: 'Piping Package',
       m2: '8,500 RMT', l2: 'Pipe Erection',
       m3: '40 Bar', l3: 'Hydro-Tested',
+      dist: '760 km',
+      crew: '40+ IBR Pipe Welders',
+      sla: '7–10 Days',
       caps: 'Pipe bevelling machines, TIG/MIG orbital welding units, calibrated hydro-testing skids & IBR-qualified pipe welders.',
-      telemetry: 'LOC: 21.14° N, 79.08° E | NAGPUR RADAR LOCK'
+      telemetry: 'LOC: 21.14° N, 79.08° E | NAGPUR LOCK'
     },
     telangana: {
       title: 'Telangana (Cement & Power) Hub',
-      client: 'KEC Maha Cement & BHEL Power Sector',
+      shortName: 'Telangana',
+      client: 'KEC Maha Cement & BHEL Power',
+      logo: 'assets/logos/kec.png',
+      status: 'completed',
+      statusLabel: 'COMPLETED',
       scope: '1,200 MT Clinker Line Structural Fabrication, Raw Mill Ducting & BHEL Thermal Sheeting Installation.',
       m1: '1,200 MT', l1: 'Clinker Line Fab',
       m2: '18,000 SQM', l2: 'Industrial Sheeting',
       m3: 'On-Schedule', l3: 'Milestone Delivery',
+      dist: '1,190 km',
+      crew: '45+ Structural Riggers',
+      sla: '8–12 Days',
       caps: 'Heavy plate bending rolls, 400A welding rectifiers, 50m boom cranes & certified height-safety rigging crews.',
-      telemetry: 'LOC: 17.14° N, 79.62° E | SURYAPET RADAR LOCK'
+      telemetry: 'LOC: 17.14° N, 79.62° E | SURYAPET LOCK'
     },
     jharkhand: {
       title: 'Jharkhand (Steel Plant Engineering) Hub',
+      shortName: 'Jharkhand',
       client: 'Tata Projects Contractor Network',
+      logo: 'assets/logos/tata_projects.svg',
+      status: 'completed',
+      statusLabel: 'COMPLETED',
       scope: 'Heavy Crane Girder Fabrication, Rolling Mill Foundation Inserts & High-Bay Erection Packages (Jamshedpur / Bokaro).',
       m1: '850 MT', l1: 'Crane Girders',
       m2: '100% UT', l2: 'Groove Welds',
       m3: 'Zero Defect', l3: 'Shop Sign-Off',
+      dist: '710 km',
+      crew: '35+ AWS 3G/6G Crew',
+      sla: '7–10 Days',
       caps: 'Submerged arc welding (SAW), automated gantry cutting torches, ultrasonic flaw detectors & ASME IX certified crew.',
-      telemetry: 'LOC: 22.80° N, 86.20° E | JAMSHEDPUR RADAR LOCK'
+      telemetry: 'LOC: 22.80° N, 86.20° E | JAMSHEDPUR LOCK'
     },
     chhattisgarh: {
       title: 'Chhattisgarh (Central Industrial Basin) Hub',
-      client: 'AM/NS India • Struc-Rite • DCPL Cement',
+      shortName: 'Chhattisgarh',
+      client: 'AM/NS India • Struc-Rite • DCPL',
+      logo: 'assets/logos/amns.svg',
+      status: 'completed',
+      statusLabel: 'COMPLETED',
       scope: '₹2.5 Cr Thermal Spray Metalising, BEC Heavy Equipment Painting & DCPL Cement Plant Fabrication (Bhilai / Durg / Raipur).',
       m1: '₹2.5 Cr', l1: 'Metalising & Painting',
       m2: '250 Micron', l2: 'High-Build Epoxy',
       m3: 'ISO Sa 3', l3: 'Metalising Substrate',
+      dist: '660 km',
+      crew: '40+ Coating & Fab Crew',
+      sla: '6–9 Days',
       caps: 'Twin-wire arc spray metalising systems, blast chambers, mobile hydra units & protective coating inspection.',
-      telemetry: 'LOC: 21.19° N, 81.28° E | BHILAI RADAR LOCK'
+      telemetry: 'LOC: 21.19° N, 81.28° E | BHILAI LOCK'
     }
   };
 
   const statePills = document.querySelectorAll('.state-pill');
-  const beaconNodes = document.querySelectorAll('.beacon-node');
+  const mapPins = document.querySelectorAll('.map-pin-node');
+  const mapFilterBtns = document.querySelectorAll('.map-filter-btn');
+  const corridorArcs = document.querySelectorAll('.corridor-arc');
+
   const siteTitle = document.getElementById('map-site-title');
   const siteClient = document.getElementById('map-site-client');
   const siteScope = document.getElementById('map-site-scope');
+  const siteStatus = document.getElementById('map-site-status');
+  const siteLogoWrap = document.getElementById('map-client-logo-wrap');
   const hubM1 = document.getElementById('hub-m1');
   const hubL1 = document.getElementById('hub-l1');
   const hubM2 = document.getElementById('hub-m2');
   const hubL2 = document.getElementById('hub-l2');
   const hubM3 = document.getElementById('hub-m3');
   const hubL3 = document.getElementById('hub-l3');
+  const hubDist = document.getElementById('hub-dist');
+  const hubCrew = document.getElementById('hub-crew');
+  const hubSla = document.getElementById('hub-sla');
   const siteCaps = document.getElementById('map-site-caps');
   const radarTelemetry = document.getElementById('radar-telemetry-text');
+  const btnMapMobilize = document.getElementById('btn-map-mobilize');
 
   function selectStateHub(hubId) {
     const hub = stateHubs[hubId];
     if (!hub) return;
 
-    // Update Pill active states
     statePills.forEach(p => p.classList.toggle('active', p.getAttribute('data-state-id') === hubId));
+    mapPins.forEach(b => b.classList.toggle('active-node', b.getAttribute('data-state-id') === hubId));
+    corridorArcs.forEach(arc => arc.classList.toggle('active-arc', arc.id === `arc-${hubId}`));
 
-    // Update Beacon active states
-    beaconNodes.forEach(b => b.classList.toggle('active-node', b.getAttribute('data-state-id') === hubId));
-
-    // Update Details
     if (siteTitle) siteTitle.textContent = hub.title;
     if (siteClient) siteClient.textContent = hub.client;
     if (siteScope) siteScope.textContent = hub.scope;
+    if (siteStatus) {
+      siteStatus.textContent = hub.statusLabel;
+      siteStatus.className = `pin-status-tag ${hub.status}`;
+    }
+    if (siteLogoWrap) {
+      if (hub.logo) {
+        siteLogoWrap.className = 'client-inline-logo';
+        siteLogoWrap.innerHTML = `<img src="${hub.logo}" alt="${hub.client}">`;
+      } else {
+        siteLogoWrap.className = 'client-inline-logo monogram';
+        siteLogoWrap.textContent = hub.monogram || 'NV';
+      }
+    }
     if (hubM1) hubM1.textContent = hub.m1;
     if (hubL1) hubL1.textContent = hub.l1;
     if (hubM2) hubM2.textContent = hub.m2;
     if (hubL2) hubL2.textContent = hub.l2;
     if (hubM3) hubM3.textContent = hub.m3;
     if (hubL3) hubL3.textContent = hub.l3;
+    if (hubDist) hubDist.textContent = hub.dist;
+    if (hubCrew) hubCrew.textContent = hub.crew;
+    if (hubSla) hubSla.textContent = hub.sla;
     if (siteCaps) siteCaps.innerHTML = `<strong>Site Capabilities:</strong> ${hub.caps}`;
     if (radarTelemetry && hub.telemetry) radarTelemetry.textContent = hub.telemetry;
+    if (btnMapMobilize) {
+      btnMapMobilize.textContent = `Mobilize to ${hub.shortName} →`;
+      const msg = encodeURIComponent(`Hello Navtara Projects, we need site mobilization & engineering quotation for our project in ${hub.shortName} (${hub.title}).`);
+      btnMapMobilize.href = `https://wa.me/919838889618?text=${msg}`;
+    }
   }
 
-  if (statePills.length) {
-    statePills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        const hubId = pill.getAttribute('data-state-id');
-        selectStateHub(hubId);
-      });
+  statePills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const hubId = pill.getAttribute('data-state-id');
+      selectStateHub(hubId);
     });
-  }
+  });
 
-  if (beaconNodes.length && siteTitle) {
-    beaconNodes.forEach(node => {
-      node.addEventListener('click', () => {
-        const hubId = node.getAttribute('data-state-id');
-        if (hubId && stateHubs[hubId]) {
-          selectStateHub(hubId);
-        } else {
-          beaconNodes.forEach(b => b.classList.remove('active-node'));
-          node.classList.add('active-node');
-          const stateName = node.getAttribute('data-state-name');
-          const client = node.getAttribute('data-site-client');
-          const scope = node.getAttribute('data-site-scope');
-          siteTitle.textContent = `${stateName} Deployment Hub`;
-          if (siteClient) siteClient.textContent = client;
-          if (siteScope) siteScope.textContent = scope;
-        }
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  mapPins.forEach(pin => {
+    const hubId = pin.getAttribute('data-state-id');
+    pin.addEventListener('click', () => selectStateHub(hubId));
+    if (isFinePointer) {
+      pin.addEventListener('mouseenter', () => selectStateHub(hubId));
+    }
+  });
+
+  if (mapFilterBtns.length) {
+    mapFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-map-filter');
+        mapFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        let firstVisibleId = null;
+        mapPins.forEach(pin => {
+          const st = pin.getAttribute('data-status');
+          const show = filter === 'all' || st === filter;
+          pin.classList.toggle('pin-hidden', !show);
+          if (show && !firstVisibleId) firstVisibleId = pin.getAttribute('data-state-id');
+        });
+        if (firstVisibleId) selectStateHub(firstVisibleId);
       });
     });
   }

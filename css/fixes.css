@@ -2426,6 +2426,446 @@ body.nav-open-lock #scroll-top-btn {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════
+   v4.1 INTERACTIVE INDIA SVG MAP COMMAND CENTER
+═══════════════════════════════════════════════════════════ */
+.map-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.map-filter-group {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 100px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.map-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.map-filter-btn:hover {
+  color: #FFFFFF;
+}
+
+.map-filter-btn.active {
+  background: var(--c-accent-d, #0070C0);
+  color: #FFFFFF;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot.wip {
+  background: #25D366;
+  box-shadow: 0 0 8px #25D366;
+}
+
+.legend-dot.completed {
+  background: #0EA5E9;
+  box-shadow: 0 0 8px #0EA5E9;
+}
+
+.india-map-card {
+  padding: 1rem 1.25rem !important;
+  min-height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: visible !important;
+}
+
+.india-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 1519 / 1773;
+  margin: 0 auto;
+}
+
+.india-map-svg-bg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(14, 165, 233, 0.12));
+  user-select: none;
+  pointer-events: none;
+}
+
+.india-corridors-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.corridor-arc {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.22);
+  stroke-width: 4;
+  stroke-dasharray: 12 10;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.corridor-arc.active-arc {
+  stroke: #38BDF8;
+  stroke-width: 6.5;
+  stroke-dasharray: 16 10;
+  animation: corridorFlow 1.2s linear infinite;
+}
+
+@keyframes corridorFlow {
+  from { stroke-dashoffset: 52; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.map-hq-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  pointer-events: none;
+}
+
+.hq-star {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F59E0B;
+  color: #07111F;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.75);
+}
+
+.hq-tag {
+  background: rgba(7, 17, 31, 0.9);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  font-family: var(--f-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.hq-star-mini {
+  color: #F59E0B;
+  font-weight: 900;
+}
+
+.map-pin-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.map-pin-node.pin-hidden {
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.pin-core {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+
+.pin-pulse-ring {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  margin-top: -6.5px;
+  border-radius: 50%;
+  animation: pinBeep 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  z-index: 1;
+}
+
+@keyframes pinBeep {
+  0%   { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.status-wip .pin-core {
+  background: #25D366;
+  box-shadow: 0 0 12px #25D366;
+}
+
+.status-wip .pin-pulse-ring {
+  background: rgba(37, 211, 102, 0.55);
+}
+
+.status-completed .pin-core {
+  background: #0EA5E9;
+  box-shadow: 0 0 12px #0EA5E9;
+}
+
+.status-completed .pin-pulse-ring {
+  background: rgba(14, 165, 233, 0.55);
+}
+
+.pin-code-label {
+  font-family: var(--f-display);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: rgba(7, 17, 31, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+}
+
+.map-pin-node.active-node .pin-core,
+.map-pin-node:hover .pin-core {
+  transform: scale(1.25);
+}
+
+.map-pin-node.active-node .pin-code-label,
+.map-pin-node:hover .pin-code-label {
+  background: var(--c-accent-d, #0070C0);
+  border-color: #38BDF8;
+}
+
+.map-pin-node:hover,
+.map-pin-node.active-node {
+  z-index: 30;
+}
+
+/* Hover Tooltip Card */
+.pin-tooltip-card {
+  position: absolute;
+  width: 220px;
+  background: rgba(7, 17, 31, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 40;
+}
+
+.pin-tooltip-card.tooltip-top {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+}
+
+.pin-tooltip-card.tooltip-right {
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translate(-6px, -50%);
+}
+
+.pin-tooltip-card.tooltip-left {
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translate(6px, -50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .map-pin-node:hover .pin-tooltip-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  .map-pin-node:hover .pin-tooltip-card.tooltip-right {
+    transform: translate(0, -50%);
+  }
+  .map-pin-node:hover .pin-tooltip-card.tooltip-left {
+    transform: translate(0, -50%);
+  }
+}
+
+.pin-tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.pin-status-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.pin-status-tag.wip {
+  background: rgba(37, 211, 102, 0.16);
+  color: #4ADE80;
+  border: 1px solid rgba(37, 211, 102, 0.4);
+}
+
+.pin-status-tag.completed {
+  background: rgba(14, 165, 233, 0.16);
+  color: #38BDF8;
+  border: 1px solid rgba(14, 165, 233, 0.4);
+}
+
+.pin-tooltip-title {
+  font-family: var(--f-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.pin-tooltip-meta {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-legend-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.map-legend-items {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+}
+
+.map-legend-items > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hub-logistics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  background: rgba(7, 17, 31, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-logistics-strip span {
+  display: block;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.68rem;
+}
+
+.hub-logistics-strip strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.states-belt-strip {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.states-belt-title {
+  color: #38BDF8;
+  font-family: var(--f-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .map-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .map-filter-group {
+    justify-content: center;
+  }
+  .india-map-stage {
+    max-width: 310px;
+  }
+  .hq-tag {
+    display: none;
+  }
+  .pin-code-label {
+    font-size: 0.58rem;
+    padding: 0.1rem 0.3rem;
+  }
+  .hub-logistics-strip {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}
+
 
 
 
