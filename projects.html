@@ -32,7 +32,7 @@
 
         .portfolio-stats-bar {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: var(--s-md);
             margin: var(--s-lg) 0;
         }
@@ -44,6 +44,25 @@
             padding: 1.25rem;
             text-align: center;
             color: var(--c-white);
+        }
+
+        @media (max-width: 900px) {
+            .portfolio-stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .portfolio-stats-bar {
+                gap: 0.5rem;
+            }
+            .portfolio-stat-box {
+                padding: 0.85rem 0.5rem;
+            }
+            .portfolio-stat-box .heading-lg {
+                font-size: 1.45rem !important;
+            }
         }
 
         .filter-nav {

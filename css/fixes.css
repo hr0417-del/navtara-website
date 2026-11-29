@@ -2971,6 +2971,113 @@ body.nav-open-lock #scroll-top-btn {
   color: #FFFFFF;
 }
 
+/* ═══════════════════════════════════════════════════════════
+   v4.2 MOBILE ERGONOMICS FOR 37-ASSIGNMENT MAP, LEDGER & TABLES
+═══════════════════════════════════════════════════════════ */
+.project-search-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  display: block;
+}
+
+@media (hover: none) {
+  .pin-tooltip-card {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .state-pill-selector {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.45rem !important;
+    padding-bottom: 0.35rem;
+    width: 100%;
+  }
+
+  .state-pill-selector::-webkit-scrollbar {
+    display: none;
+  }
+
+  .state-pill {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.74rem !important;
+    padding: 0.4rem 0.85rem !important;
+    min-height: 36px;
+  }
+
+  .map-filter-group {
+    flex-wrap: wrap;
+    border-radius: 12px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .map-filter-btn {
+    font-size: 0.7rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .portfolio-table th,
+  .portfolio-table td {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.76rem;
+  }
+
+  .portfolio-table td:nth-child(2),
+  .portfolio-table td:nth-child(4) {
+    white-space: normal;
+    min-width: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-pin-node {
+    padding: 4px;
+    min-width: 28px;
+    min-height: 28px;
+  }
+
+  .pin-core {
+    width: 10px;
+    height: 10px;
+  }
+
+  .pin-pulse-ring {
+    left: 4px;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+  }
+
+  .pin-code-label {
+    font-size: 0.54rem !important;
+    padding: 1px 4px !important;
+  }
+
+  .city-ledger-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .ledger-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+  }
+}
+
 
 
 
