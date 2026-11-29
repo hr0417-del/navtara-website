@@ -527,12 +527,51 @@ Please provide formal engineering feasibility, mobilization schedule, and prelim
   }
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const subject = encodeURIComponent(`Tender Inquiry - ${rfqState.sector}`);
-      const body = encodeURIComponent(messageBox ? messageBox.value : '');
-      window.location.href = `mailto:Navtaraprojects@outlook.com?subject=${subject}&body=${body}`;
-      showToast('Dispatching inquiry to estimation desk via email...');
+      const submitBtn = document.getElementById('btn-ajax-rfq');
+      const successBanner = document.getElementById('rfq-success-banner');
+      const nameVal = document.getElementById('rfq-name')?.value || '';
+      const companyVal = document.getElementById('rfq-company')?.value || '';
+      const emailVal = document.getElementById('rfq-email')?.value || '';
+      const phoneVal = document.getElementById('rfq-phone')?.value || '';
+      const msgVal = messageBox ? messageBox.value : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Transmitting RFQ to Estimation Desk...';
+      }
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/Navtaraprojects@outlook.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `Tender RFQ — ${companyVal || nameVal} (${rfqState.sector})`,
+            name: nameVal,
+            company: companyVal,
+            email: emailVal,
+            phone: phoneVal,
+            sector: rfqState.sector,
+            scope: rfqState.scope,
+            scale: rfqState.scale,
+            message: msgVal
+          })
+        });
+        if (!res.ok) throw new Error('Form endpoint unavailable');
+        if (successBanner) successBanner.style.display = 'block';
+        showToast('RFQ transmitted directly to Navtara Estimation Desk!');
+        if (submitBtn) submitBtn.textContent = 'RFQ Submitted Successfully ✓';
+      } catch (err) {
+        const subject = encodeURIComponent(`Tender Inquiry - ${rfqState.sector}`);
+        const body = encodeURIComponent(`Name: ${nameVal}\nCompany: ${companyVal}\nEmail: ${emailVal}\nPhone: ${phoneVal}\n\n${msgVal}`);
+        window.location.href = `mailto:Navtaraprojects@outlook.com?subject=${subject}&body=${body}`;
+        showToast('Opening your email client to complete dispatch...');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit RFQ Directly to Tender Desk →';
+        }
+      }
     });
   }
 
