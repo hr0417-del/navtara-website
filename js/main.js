@@ -186,214 +186,216 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ─── 8. Pan-India Interactive SVG Map (All 35 Projects City Cluster) ─── */
+  /* ─── 8. Pan-India Interactive SVG Map (All 37 Assignments City Cluster) ─── */
   const stateHubs = {
     mundra: {
-      title: 'Mundra, Gujarat (2 Packages)',
+      title: 'Mundra, Gujarat (3 Assignments)',
       shortName: 'Mundra',
-      client: 'Adani Petrochemical / Ardee',
+      client: 'ARDEE / Adani Petrochemicals',
       logo: 'assets/logos/adani.svg',
       status: 'wip',
-      statusLabel: '2 ACTIVE WIP',
-      totalVal: 'Total: ₹13.0 Cr',
-      scope: '₹13.0 Cr Heavy Structural Fabrication (₹8 Cr) & Industrial Erection (₹5 Cr) for coal conveyor gantry and transfer towers.',
+      statusLabel: '3 ACTIVE WIP',
+      totalVal: 'Total: ₹24.0 Cr',
+      scope: 'Grouped ₹24.0 Cr client engagement across Equipment Erection (₹11 Cr), Fabrication (₹8 Cr) & Erection (₹5 Cr) at Mundra.',
       dist: '1,380 km',
       crew: '65+ Specialists',
       sla: '7–10 Days',
-      telemetry: 'LOC: 22.84° N, 69.72° E | MUNDRA (2 PACKAGES)',
+      telemetry: 'LOC: 22.84° N, 69.72° E | MUNDRA (3 ASSIGNMENTS)',
       projects: [
-        { name: '#1 Ardee / Adani Petrochemical', scope: 'Heavy Structural Fabrication', val: '₹8.0 Cr', badge: '5% WIP', st: 'wip' },
-        { name: '#2 Ardee / Adani Petrochemical', scope: 'Industrial Erection & Installation', val: '₹5.0 Cr', badge: '5% WIP', st: 'wip' }
+        { name: '#1 ARDEE / Adani Petrochemicals', scope: 'Equipment Erection', val: '₹11 Cr', badge: '5% WIP', st: 'wip' },
+        { name: '#2 ARDEE / Adani Petrochemicals', scope: 'Fabrication', val: '₹8 Cr', badge: '5% WIP', st: 'wip' },
+        { name: '#3 ARDEE / Adani Petrochemicals', scope: 'Erection', val: '₹5 Cr', badge: '5% WIP', st: 'wip' }
       ]
     },
     chhattisgarh: {
-      title: 'Bhilai, Raipur, Durg & Baloda Bazar, CG (10 Packages)',
+      title: 'Bhilai, Durg, Raipur & Baloda Bazar, CG (11 Assignments)',
       shortName: 'Chhattisgarh',
-      client: 'DCPL • Zetwerk • AM/NS • ISGEC • Struc-Rite',
+      client: 'Struc-Rite • Simplex Eng • DCPL • BSA • Zetwerk • AMNS',
       logo: 'assets/logos/amns.svg',
       status: 'wip',
-      statusLabel: '5 WIP • 5 DONE',
-      totalVal: 'Total: ₹13.22 Cr',
-      scope: 'Multi-plant steel fabrication, thermal spray metalising, high-build epoxy painting & cement plant structural packages.',
+      statusLabel: '6 WIP • 5 DONE',
+      totalVal: 'Total: ₹22.22 Cr',
+      scope: 'Multi-plant heavy erection, fabrication, painting & thermal spray metalising led by Struc-Rite (₹6.5 Cr) & Simplex Engineering (₹5 Cr).',
       dist: '660 km',
-      crew: '90+ Fab & Coating Crew',
+      crew: '110+ Fab & Coating Crew',
       sla: '6–9 Days',
-      telemetry: 'LOC: 21.19° N, 81.28° E | CHHATTISGARH (10 PACKAGES)',
+      telemetry: 'LOC: 21.19° N, 81.28° E | CHHATTISGARH (11 ASSIGNMENTS)',
       projects: [
-        { name: '#3 BSA Enterprises (Bhilai)', scope: 'Fabrication, Blasting & Painting', val: '₹1.5 Cr', badge: '15% WIP', st: 'wip' },
-        { name: '#4 Zetwerk BIW (Bhilai)', scope: 'Blasting & Painting', val: '₹70 Lacs', badge: '10% WIP', st: 'wip' },
-        { name: '#6 DCPL (Baloda Bazar)', scope: 'Industrial Painting Work', val: '₹50 Lacs', badge: '50% WIP', st: 'wip' },
-        { name: '#7 DCPL / ACC (Baloda Bazar)', scope: 'Heavy Structural Fabrication', val: '₹1.8 Cr', badge: '80% WIP', st: 'wip' },
-        { name: '#8 Struc-Rite (Durg)', scope: 'Thermal Spray Metalising', val: '₹2.5 Cr', badge: '80% WIP', st: 'wip' },
-        { name: '#15 Encore Projects (Bhilai)', scope: 'Painting & Wrapping Work', val: '₹35 Lacs', badge: '100%', st: 'completed' },
-        { name: '#16 Shanta Techno (Raipur)', scope: 'Fabrication, Blasting & Painting', val: '₹25 Lacs', badge: '100%', st: 'completed' },
-        { name: '#21 ASHMEC Equipment (Bhilai)', scope: 'Blasting, Painting & Wrapping', val: '₹2.3 Cr', badge: '100%', st: 'completed' },
-        { name: '#25 ISGEC Heavy Eng (Bhilai)', scope: 'Workshop Fabrication Work', val: '₹87 Lacs', badge: '100%', st: 'completed' },
-        { name: '#33 Bhilai Eng Corp / AMNS', scope: 'Industrial Painting & Finishing', val: '₹2.5 Cr', badge: '100%', st: 'completed' }
+        { name: '#4 Struc-Rite Metal Building Systems (Durg)', scope: 'Erection, Fabrication, Painting & Metalising', val: '₹6.5 Cr', badge: '8% WIP', st: 'wip' },
+        { name: '#5 Simplex Engineering (Bhilai)', scope: 'Fabrication Work', val: '₹5 Cr', badge: '6% WIP', st: 'wip' },
+        { name: '#7 DCPL / ACC Project (Baloda Bazar)', scope: 'Fabrication', val: '₹1.8 Cr', badge: '6% WIP', st: 'wip' },
+        { name: '#8 BSA Enterprises (Bhilai)', scope: 'Fabrication, Blasting & Painting', val: '₹1.5 Cr', badge: '7% WIP', st: 'wip' },
+        { name: '#9 Zetwerk BIW (Bhilai)', scope: 'Blasting & Painting', val: '₹70 Lacs', badge: '6% WIP', st: 'wip' },
+        { name: '#10 DCPL (Baloda Bazar)', scope: 'Painting', val: '₹50 Lacs', badge: '5% WIP', st: 'wip' },
+        { name: '#5 Bhilai Eng Corp by AMNS (Bhilai)', scope: 'Painting Work & Finishing', val: '₹2.5 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#6 ASHMEC Equipment (Bhilai Workshop)', scope: 'Blasting, Painting & Wrapping Work', val: '₹2.3 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#16 ISGEC Heavy Eng (Bhilai Workshop)', scope: 'Fabrication Work', val: '₹87 Lacs', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#23 Encore Projects (Bhilai)', scope: 'Painting & Wrapping Work', val: '₹35 Lacs', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#25 Shanta Techno (Raipur)', scope: 'Fabrication, Blasting & Painting', val: '₹25 Lacs', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     odisha: {
-      title: 'Angul & Paradip Port, Odisha (6 Packages)',
+      title: 'Angul & Paradip Port, Odisha (6 Assignments)',
       shortName: 'Odisha',
-      client: 'JSPL • ISGEC • JSW • Merit • Kalinga',
+      client: 'JSPL • Kalinga • ISGEC • JSW • Merit',
       logo: 'assets/logos/jspl.svg',
       status: 'wip',
       statusLabel: '1 WIP • 5 DONE',
       totalVal: 'Total: ₹10.55 Cr',
-      scope: '15,000+ MT Sa 2.5 abrasive blasting at Angul plus marine port sheeting, fire fighting & silo packages at Paradip Port.',
+      scope: 'Sa 2.5 blasting & painting at Angul (₹3.8 Cr) plus fire fighting, sheeting & port packages at Paradip Port.',
       dist: '840 km',
       crew: '55+ Blasters & Riggers',
       sla: '7–10 Days',
-      telemetry: 'LOC: 20.84° N, 85.10° E | ODISHA (6 PACKAGES)',
+      telemetry: 'LOC: 20.84° N, 85.10° E | ODISHA (6 ASSIGNMENTS)',
       projects: [
-        { name: '#5 Jindal Steel & Power (Angul)', scope: 'Sa 2.5 Blasting & Protective Painting', val: '₹3.8 Cr', badge: '40% WIP', st: 'wip' },
-        { name: '#9 ISGEC Heavy Eng (Paradip)', scope: 'Kalinga Port Sheeting Work', val: '₹85 Lacs', badge: '100%', st: 'completed' },
-        { name: '#11 Merit Technologies (Paradip)', scope: 'Silo & Hopper Painting Work', val: '₹5 Lacs', badge: '100%', st: 'completed' },
-        { name: '#14 ISGEC Heavy Eng (Paradip)', scope: 'Kalinga Port Brush Painting', val: '₹1.6 Cr', badge: '100%', st: 'completed' },
-        { name: '#18 Kalinga Project (Paradip)', scope: 'Fire Fighting Piping Work', val: '₹3.6 Cr', badge: '100%', st: 'completed' },
-        { name: '#22 JSW Paradip Port', scope: 'Manpower & Technical Support', val: '₹65 Lacs', badge: '100%', st: 'completed' }
+        { name: '#6 Jindal Steel & Power Ltd. (Angul)', scope: 'Blasting & Painting', val: '₹3.8 Cr', badge: '7% WIP', st: 'wip' },
+        { name: '#1 Kalinga Project (Paradip Port)', scope: 'Fire Fighting Work', val: '₹3.6 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#10 ISGEC Heavy Eng (Kalinga Paradip)', scope: 'Brush Painting', val: '₹1.6 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#18 ISGEC Heavy Eng (Kalinga Paradip)', scope: 'Sheeting Work', val: '₹85 Lacs', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#21 JSW Paradip Port (Kalinga)', scope: 'Manpower Supply', val: '₹65 Lacs', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#26 Merit Technologies (Paradip Port)', scope: 'Silo & Hopper Erection Painting Work', val: '₹5 Lacs', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     telangana: {
-      title: 'Hyderabad, Suryapet & Ramagundam, TS (4 Packages)',
+      title: 'Hyderabad, Suryapet & Ramagundam, TS (4 Assignments)',
       shortName: 'Telangana',
-      client: 'L&T • KEC International • BHEL',
+      client: 'KEC International • L&T • BHEL',
       logo: 'assets/logos/kec.png',
       status: 'completed',
       statusLabel: '4 COMPLETED',
       totalVal: 'Total: ₹6.42 Cr',
-      scope: 'Clinker line structural fabrication, thermal power sheeting & painting, and industrial/fire-fighting piping packages.',
+      scope: 'Fabrication, erection, industrial & fire-fighting pipeline packages for KEC, L&T, and BHEL.',
       dist: '1,190 km',
       crew: '45+ Structural Riggers',
       sla: '8–12 Days',
-      telemetry: 'LOC: 17.38° N, 78.95° E | TELANGANA (4 PACKAGES)',
+      telemetry: 'LOC: 17.38° N, 78.95° E | TELANGANA (4 ASSIGNMENTS)',
       projects: [
-        { name: '#20 L&T Pvt. Ltd. (Hyderabad)', scope: 'Wall Painting & Interior Decoration', val: '₹1.5 Cr', badge: '100%', st: 'completed' },
-        { name: '#28 KEC / Maha Cement (Suryapet)', scope: 'Structural Fabrication & Erection', val: '₹1.9 Cr', badge: '100%', st: 'completed' },
-        { name: '#29 BHEL (Ramagundam)', scope: 'Brush Painting & Sheeting Work', val: '₹1.12 Cr', badge: '100%', st: 'completed' },
-        { name: '#32 KEC / My Home Cement', scope: 'Industrial & Fire Piping + Erection', val: '₹1.9 Cr', badge: '100%', st: 'completed' }
+        { name: '#7 KEC International (Maha Cement, Suryapet)', scope: 'Fabrication & Erection Work', val: '₹1.9 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#8 KEC International (My Home Cement)', scope: 'Industrial & Fire Piping, Erection & Fab', val: '₹1.9 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#11 L&T Pvt. Ltd. (Hyderabad)', scope: 'Wall Painting & Interior Decoration Work', val: '₹1.5 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#15 BHEL (Ramagundam)', scope: 'Brush Painting & Sheeting Work', val: '₹1.12 Cr', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     nagpur: {
-      title: 'Nagpur, Maharashtra (1 Package)',
+      title: 'Nagpur, Maharashtra (1 Assignment)',
       shortName: 'Nagpur',
-      client: 'Mahagenco Thermal Power Station',
+      client: 'Mahagenco Project',
       monogram: 'MG',
       status: 'completed',
       statusLabel: 'COMPLETED',
       totalVal: 'Total: ₹2.9 Cr',
-      scope: 'High-pressure fire fighting water piping, pump house erection & 40 Bar hydro-tested thermal line fabrication.',
+      scope: 'Fire Fighting Work executed at Mahagenco Thermal Power Station, Nagpur.',
       dist: '760 km',
       crew: '40+ IBR Pipe Welders',
       sla: '7–10 Days',
-      telemetry: 'LOC: 21.14° N, 79.08° E | NAGPUR (1 PACKAGE)',
+      telemetry: 'LOC: 21.14° N, 79.08° E | NAGPUR (1 ASSIGNMENT)',
       projects: [
-        { name: '#35 Mahagenco Thermal Station', scope: 'Fire Fighting & High-Pressure Piping', val: '₹2.9 Cr', badge: '100%', st: 'completed' }
+        { name: '#3 Mahagenco Project (Nagpur)', scope: 'Fire Fighting Work', val: '₹2.9 Cr', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     dahej: {
-      title: 'Dahej Workshop, Gujarat (2 Packages)',
+      title: 'Dahej Workshop, Gujarat (2 Assignments)',
       shortName: 'Dahej',
       client: 'ISGEC Heavy Engineering Ltd.',
       logo: 'assets/logos/isgec.png',
       status: 'completed',
       statusLabel: '2 COMPLETED',
       totalVal: 'Total: ₹1.45 Cr',
-      scope: 'Heavy industrial workshop structural fabrication, abrasive grit blasting, and protective surface coating packages.',
+      scope: 'Workshop structural fabrication, blasting, and protective surface painting packages.',
       dist: '1,180 km',
       crew: '35+ Fab & Blast Crew',
       sla: '7–10 Days',
-      telemetry: 'LOC: 21.71° N, 72.58° E | DAHEJ (2 PACKAGES)',
+      telemetry: 'LOC: 21.71° N, 72.58° E | DAHEJ (2 ASSIGNMENTS)',
       projects: [
-        { name: '#17 ISGEC Heavy Eng (Dahej)', scope: 'Fabrication, Blasting & Painting', val: '₹1.3 Lacs', badge: '100%', st: 'completed' },
-        { name: '#24 ISGEC Heavy Eng (Dahej)', scope: 'Heavy Workshop Fabrication', val: '₹1.44 Cr', badge: '100%', st: 'completed' }
+        { name: '#12 ISGEC Heavy Eng (Dahej Workshop)', scope: 'Fabrication Work', val: '₹1.44 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#27 ISGEC Heavy Eng (Dahej Workshop)', scope: 'Fabrication, Blasting & Painting', val: '₹1.3 Lacs', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     ludhiana: {
-      title: 'Ludhiana, Punjab (2 Packages)',
+      title: 'Ludhiana, Punjab (2 Assignments)',
       shortName: 'Ludhiana',
-      client: 'OMAXE City Infrastructure',
+      client: 'OMAXE City',
       logo: 'assets/logos/omaxe.png',
       status: 'completed',
       statusLabel: '2 COMPLETED',
       totalVal: 'Total: ₹4.2 Cr',
-      scope: 'Large-scale commercial infrastructure finishing, decorative coating, divider & roadside protective painting.',
+      scope: 'Two separate OMAXE City infrastructure finishing, interior, divider & decorative painting assignments.',
       dist: '790 km',
       crew: '40+ Coating Crew',
       sla: '5–7 Days',
-      telemetry: 'LOC: 30.90° N, 75.85° E | LUDHIANA (2 PACKAGES)',
+      telemetry: 'LOC: 30.90° N, 75.85° E | LUDHIANA (2 ASSIGNMENTS)',
       projects: [
-        { name: '#12 OMAXE City (Ludhiana)', scope: 'Wall Painting & Decorative Work', val: '₹1.4 Cr', badge: '100%', st: 'completed' },
-        { name: '#34 OMAXE City (Ludhiana)', scope: 'Interior, Divider & Road Painting', val: '₹2.8 Cr', badge: '100%', st: 'completed' }
+        { name: '#4 OMAXE City (Ludhiana)', scope: 'Wall Painting, Interior, Divider & Road Painting', val: '₹2.8 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#13 OMAXE City (Ludhiana)', scope: 'Wall Painting & Decorative Work', val: '₹1.4 Cr', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     noida_up: {
-      title: 'Noida & Hamirpur, Uttar Pradesh (2 Packages)',
+      title: 'Noida & Hamirpur, Uttar Pradesh (2 Assignments)',
       shortName: 'Uttar Pradesh',
-      client: 'BGR Energy Systems • Stellar Park',
+      client: 'Stellar Park • BGR Energy Systems',
       logo: 'assets/logos/bgr.png',
       status: 'completed',
       statusLabel: '2 COMPLETED',
       totalVal: 'Total: ₹2.44 Cr',
-      scope: 'Power sector blasting & coating package in Hamirpur and commercial civil maintenance in Noida.',
+      scope: 'Civil maintenance in Noida and industrial blasting & painting in Hamirpur.',
       dist: '210–510 km',
       crew: '35+ Multi-Trade Crew',
       sla: '3–5 Days',
-      telemetry: 'LOC: 28.53° N, 77.39° E | NOIDA & HAMIRPUR (2 PACKAGES)',
+      telemetry: 'LOC: 28.53° N, 77.39° E | NOIDA & HAMIRPUR (2 ASSIGNMENTS)',
       projects: [
-        { name: '#19 BGR Energy Systems (Hamirpur)', scope: 'Industrial Blasting & Painting', val: '₹65 Lacs', badge: '100%', st: 'completed' },
-        { name: '#31 Stellar Park (Noida)', scope: 'Civil Maintenance Work', val: '₹1.79 Cr', badge: '100%', st: 'completed' }
+        { name: '#9 Stellar Park (Noida)', scope: 'Civil Maintenance', val: '₹1.79 Cr', badge: 'Completed – 100%', st: 'completed' },
+        { name: '#20 BGR Energy Systems (Hamirpur)', scope: 'Blasting & Painting', val: '₹65 Lacs', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     niwari: {
-      title: 'Niwari, Madhya Pradesh (1 Package)',
+      title: 'Niwari, Madhya Pradesh (1 Assignment)',
       shortName: 'Niwari MP',
       client: 'PNC Infratech Ltd.',
       monogram: 'PNC',
       status: 'completed',
       statusLabel: 'COMPLETED',
       totalVal: 'Total: ₹3.2 Cr',
-      scope: 'Highway & civil infrastructure structural painting and safety divider coating package across Madhya Pradesh.',
+      scope: 'Highway infrastructure divider painting executed for PNC Infratech Ltd.',
       dist: '310 km',
       crew: '30+ Highway Crew',
       sla: '4–6 Days',
-      telemetry: 'LOC: 25.37° N, 78.80° E | NIWARI MP (1 PACKAGE)',
+      telemetry: 'LOC: 25.37° N, 78.80° E | NIWARI MP (1 ASSIGNMENT)',
       projects: [
-        { name: '#26 PNC Infratech Ltd. (Niwari)', scope: 'Divider & Structural Painting', val: '₹3.2 Cr', badge: '100%', st: 'completed' }
+        { name: '#2 PNC Infratech Ltd. (Niwari)', scope: 'Divider Painting', val: '₹3.2 Cr', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     jodhpur: {
-      title: 'Jodhpur, Rajasthan (1 Package)',
+      title: 'Jodhpur, Rajasthan (1 Assignment)',
       shortName: 'Jodhpur',
-      client: 'Tata Projects Ltd. (IIT Campus)',
+      client: 'Tata Projects Ltd. (IIT College)',
       logo: 'assets/logos/tata_projects.svg',
       status: 'completed',
       statusLabel: 'COMPLETED',
       totalVal: 'Total: ₹40 Lacs',
-      scope: 'Institutional campus finishing & protective wall coating executed under Tata Projects Ltd. QA protocols.',
+      scope: 'Institutional wall painting executed for Tata Projects Ltd. at Jodhpur IIT College.',
       dist: '820 km',
       crew: '25+ Coating Crew',
       sla: '6–8 Days',
-      telemetry: 'LOC: 26.24° N, 73.02° E | JODHPUR (1 PACKAGE)',
+      telemetry: 'LOC: 26.24° N, 73.02° E | JODHPUR (1 ASSIGNMENT)',
       projects: [
-        { name: '#13 Tata Projects (IIT Jodhpur)', scope: 'Campus Protective Wall Painting', val: '₹40 Lacs', badge: '100%', st: 'completed' }
+        { name: '#22 Tata Projects Ltd. (Jodhpur IIT)', scope: 'Wall Painting', val: '₹40 Lacs', badge: 'Completed – 100%', st: 'completed' }
       ]
     },
     durgapur: {
-      title: 'Durgapur, West Bengal (1 Package)',
+      title: 'Durgapur, West Bengal (1 Assignment)',
       shortName: 'Durgapur',
       client: 'ISGEC Heavy Engineering (NSPCL)',
       logo: 'assets/logos/isgec.png',
       status: 'completed',
       statusLabel: 'COMPLETED',
       totalVal: 'Total: ₹30 Lacs',
-      scope: 'Thermal power industrial pipeline abrasive blasting and anti-corrosive protective painting at NSPCL Durgapur.',
+      scope: 'Industrial pipeline blasting & painting work at NSPCL Durgapur.',
       dist: '740 km',
       crew: '20+ Blasting Crew',
       sla: '6–8 Days',
-      telemetry: 'LOC: 23.52° N, 87.31° E | DURGAPUR (1 PACKAGE)',
+      telemetry: 'LOC: 23.52° N, 87.31° E | DURGAPUR (1 ASSIGNMENT)',
       projects: [
-        { name: '#10 ISGEC / NSPCL (Durgapur)', scope: 'Industrial Pipeline Blasting & Painting', val: '₹30 Lacs', badge: '100%', st: 'completed' }
+        { name: '#24 ISGEC Heavy Eng (NSPCL Durgapur)', scope: 'Industrial Pipeline Blasting & Painting Work', val: '₹30 Lacs', badge: 'Completed – 100%', st: 'completed' }
       ]
     }
   };
@@ -562,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Update Counter Stats
     if (searchStats) {
       const totalVisible = visibleCards + visibleRows;
-      searchStats.textContent = `Showing ${totalVisible} of 35 engineering packages across India`;
+      searchStats.textContent = `Showing ${totalVisible} of 37 engineering packages across India`;
     }
   }
 
@@ -857,6 +859,7 @@ Please provide formal engineering feasibility, mobilization schedule, and prelim
     { match: /atmastco/i, src: 'assets/logos/atmastco.png', alt: 'Atmastco' },
     { match: /omaxe/i, src: 'assets/logos/omaxe.png', alt: 'Omaxe' },
     { match: /mahagenco/i, monogram: 'MG' },
+    { match: /simplex engineering/i, monogram: 'SE' },
     { match: /simplex/i, monogram: 'SI' },
     { match: /ferro/i, monogram: 'FM' },
     { match: /acc\b/i, monogram: 'ACC' },
